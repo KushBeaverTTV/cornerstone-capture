@@ -6,6 +6,14 @@ A recording indicator and clip shelf for the Omarchy status bar. It shows when y
 are recording, arms and saves a replay clip buffer, and lists your recent clips and
 recordings.
 
+## Screenshots
+
+<img src="assets/screenshots/panel.png" alt="The Cornerstone Capture panel with record, save clip, replay buffer and recent clips" width="360">
+
+The panel on the author's desktop: record, save the last 15 seconds, replay buffer and recent clips.
+
+Taken on the author's Omarchy desktop with real data.
+
 ## What it does
 
 - **Bar icon**: a camera glyph. A green dot means the replay buffer is armed. While
