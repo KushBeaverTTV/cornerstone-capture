@@ -14,7 +14,9 @@ Item {
 
   property var shell: null
   readonly property string pluginId: "cornerstone.capture"
-  readonly property string cli: Quickshell.env("HOME") + "/.local/bin/cornerstone-capture"
+  // The recording CLI is found on the PATH. It is not part of this plugin (see README).
+  readonly property string cli: "cornerstone-capture"
+  property bool cliInstalled: true
   readonly property string clipsProbe: Qt.resolvedUrl("bin/list-clips.py").toString().replace(/^file:\/\//, "")
 
   property bool recording: false
@@ -136,8 +138,16 @@ Item {
   }
 
   Component.onCompleted: {
+    cliCheck.running = true
     refresh()
     refreshClips()
+  }
+
+  // A missing CLI is reported in the panel instead of an empty drawer.
+  Process {
+    id: cliCheck
+    command: ["sh", "-c", "command -v \"$1\" >/dev/null 2>&1", "sh", root.cli]
+    onExited: function(exitCode) { root.cliInstalled = exitCode === 0 }
   }
 
   Process {
