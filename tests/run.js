@@ -25,7 +25,7 @@ const mac = Capture.parseClipsPayload(JSON.stringify({
   clipsActive: false,
   clipSeconds: 30,
   recordAudio: "desktop",
-  clipsDir: "/home/u/Videos/Clips",
+  clipsDir: "/example/Videos/Clips",
   items: []
 }))
 assert.equal(mac.backend, "wf-recorder")

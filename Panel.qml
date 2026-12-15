@@ -198,10 +198,11 @@ Panel {
             }
             Text {
               textFormat: Text.PlainText
-              text: (root.recording ? "Recording " + (root.service ? root.service.clock(root.elapsed) : "")
+              text: (root.service && !root.service.cliInstalled) ? "Needs the cornerstone-capture command on your PATH (see README)"
+                    : ((root.recording ? "Recording " + (root.service ? root.service.clock(root.elapsed) : "")
                      : (!root.replaySupported ? "Ready · " + root.backend
                         : (root.clipsActive ? "Replay buffer armed (" + root.clipSeconds + "s)" : "Replay buffer off")))
-                    + " · audio: " + root.recordAudio
+                    + " · audio: " + root.recordAudio)
               color: root.recording ? Color.urgent : root.muted
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
